@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuineaBrowser - Fast, Lightweight & Adorable Web Browser</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #8B5A2B 0%, #D2915A 50%, #FFE4C4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background decorations */
+        .bg-decoration {
+            position: fixed;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .bg-circle-1 {
+            width: 400px;
+            height: 400px;
+            background: white;
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+        
+        .bg-circle-2 {
+            width: 300px;
+            height: 300px;
+            background: white;
+            bottom: -100px;
+            right: 10%;
+            animation-delay: 7s;
+        }
+        
+        .bg-circle-3 {
+            width: 350px;
+            height: 350px;
+            background: white;
+            top: 30%;
+            right: -120px;
+            animation-delay: 14s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            33% { transform: translateY(-50px) translateX(30px) rotate(5deg); }
+            66% { transform: translateY(30px) translateX(-30px) rotate(-5deg); }
+        }
+        
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .logo-icon {
+            font-size: 48px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        
+        nav a:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 72px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.3);
+            font-weight: 300;
+            letter-spacing: -2px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero .tagline {
+            font-size: 28px;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Download Button */
+        .download-section {
+            animation: fadeInUp 1s ease-out 0.4s both;
+            margin-bottom: 40px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: 25px 60px;
+            background: linear-gradient(135deg, #D2915A 0%, #8B5A2B 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        .download-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+        
+        .version-info {
+            color: rgba(255,255,255,0.8);
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        /* Features Section */
+        .features {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.25);
+            transition: all 0.4s ease;
+            animation: fadeInUp 1s ease-out both;
+        }
+        
+        .feature-card:nth-child(1) { animation-delay: 0.5s; }
+        .feature-card:nth-child(2) { animation-delay: 0.6s; }
+        .feature-card:nth-child(3) { animation-delay: 0.7s; }
+        .feature-card:nth-child(4) { animation-delay: 0.8s; }
+        .feature-card:nth-child(5) { animation-delay: 0.9s; }
+        .feature-card:nth-child(6) { animation-delay: 1s; }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        
+        .feature-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        /* System Requirements */
+        .requirements {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 80px auto;
+            padding: 40px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.25);
+            animation: fadeInUp 1s ease-out 1.1s both;
+        }
+        
+        .requirements h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .requirements ul {
+            list-style: none;
+            color: rgba(255,255,255,0.9);
+            font-size: 18px;
+            line-height: 2;
+        }
+        
+        .requirements li:before {
+            content: "✓ ";
+            color: #FFD700;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 50px 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        
+        footer a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+        
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+    <div class="bg-decoration bg-circle-3"></div>
+    
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🐹</span>
+            <span>GuineaBrowser</span>
+        </div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#download">Download</a>
+            <a href="#requirements">Requirements</a>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <h1>GuineaBrowser</h1>
+        <p class="tagline">Fast, lightweight, and adorable web browsing</p>
+        
+        <div class="download-section" id="download">
+            <a href="GuineaBrowser_Setup_v1.1.5.exe" class="download-btn" download>
+                ⬇️ Download GuineaBrowser
+            </a>
+            <p class="version-info">Version 1.1.2 | Windows 10/11 | Free & Open Source</p>
+        </div>
+    </section>
+    
+    <section class="features" id="features">
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Lightning Fast</h3>
+            <p>Built on modern Chromium engine with optimized performance. Browse at incredible speeds without the bloat.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🪶</div>
+            <h3>Minimal RAM Usage</h3>
+            <p>Uses significantly less memory than Chrome. Perfect for older PCs or multitasking power users.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Password Manager</h3>
+            <p>Built-in encrypted password storage with auto-fill. Your credentials are protected with Windows DPAPI encryption.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">⭐</div>
+            <h3>Smart Bookmarks</h3>
+            <p>Organize your favorite sites with our intuitive bookmark system. Quick access right from your homepage.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📑</div>
+            <h3>Multi-Tab Browsing</h3>
+            <p>Open multiple tabs and switch between them effortlessly. Clean, organized interface keeps you productive.</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Beautiful Design</h3>
+            <p>Gorgeous guinea pig themed interface with smooth animations. Browsing has never looked this good!</p>
+        </div>
+    </section>
+    
+    <section class="requirements" id="requirements">
+        <h2>System Requirements</h2>
+        <ul>
+            <li>Windows 10 (version 1809 or later) or Windows 11</li>
+            <li>64-bit processor and operating system</li>
+            <li>2 GB RAM minimum (4 GB recommended)</li>
+            <li>500 MB available disk space</li>
+            <li>Microsoft Edge WebView2 Runtime (auto-installed if needed)</li>
+            <li>Internet connection for browsing</li>
+        </ul>
+    </section>
+    
+    <footer>
+        <p>Made with ❤️ by Guinea Pig Enthusiasts</p>
+        <p>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">GitHub</a>
+            <a href="#">Support</a>
+        </p>
+        <p style="margin-top: 20px;">© 2026 GuineaBrowser. All rights reserved.</p>
+    </footer>
+    
+    <div class="scroll-indicator">
+        Scroll to explore ↓
+    </div>
+    
+    <script>
+        // Hide scroll indicator when scrolling
+        window.addEventListener('scroll', function() {
+            const indicator = document.querySelector('.scroll-indicator');
+            if (window.scrollY > 100) {
+                indicator.style.opacity = '0';
+            } else {
+                indicator.style.opacity = '1';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
